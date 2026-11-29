@@ -1,0 +1,65 @@
+table dim_fecha
+	lineageTag: c8ad3393-7a0d-44cb-a97d-d7c4e688836c
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f8affeab-f18b-4746-9f30-1cabca0b8d6c
+		summarizeBy: none
+		sourceColumn: fecha
+
+		variation Variación
+			isDefault
+			relationship: b35c1fa2-509a-4c14-94d4-64466399d418
+			defaultHierarchy: LocalDateTable_81ce2847-3c0c-46a4-8a2a-a2bd8313ad43.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: a4771fa4-9d2d-43c2-9a34-2259d46afc99
+		summarizeBy: sum
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ca4fb5c-e4fe-4e65-9855-232d0fa2d85b
+		summarizeBy: sum
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a7ab562-ce80-46ac-8f0f-8acdeb7961e6
+		summarizeBy: sum
+		sourceColumn: dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana
+		dataType: string
+		lineageTag: 2ffb5c0b-5384-4652-9bd9-ed237855695a
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_fecha = m
+		mode: import
+		source =
+				let
+				    Origen = DatabricksMultiCloud.Catalogs("dbc-32635fab-a753.cloud.databricks.com", "/sql/1.0/warehouses/df4335fa9a61003a", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    selectgo_fase2_Database = Origen{[Name="selectgo_fase2",Kind="Database"]}[Data],
+				    gold_Schema = selectgo_fase2_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_fecha_Table = gold_Schema{[Name="dim_fecha",Kind="Table"]}[Data]
+				in
+				    dim_fecha_Table
+

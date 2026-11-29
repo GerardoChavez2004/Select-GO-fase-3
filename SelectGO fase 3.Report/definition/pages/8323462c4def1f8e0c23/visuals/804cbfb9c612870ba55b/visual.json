@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "804cbfb9c612870ba55b",
+  "position": {
+    "x": 189.99999999999986,
+    "y": 302.72727272727258,
+    "z": 0,
+    "height": 75.454545454545453,
+    "width": 137.27272727272725,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "inventario_actual"
+                    }
+                  },
+                  "Property": "Stock Actual"
+                }
+              },
+              "queryRef": "inventario_actual.Stock Actual",
+              "nativeQueryRef": "Stock Actual"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "inventario_actual"
+                  }
+                },
+                "Property": "Stock Actual"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

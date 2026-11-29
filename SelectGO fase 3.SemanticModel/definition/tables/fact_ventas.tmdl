@@ -1,0 +1,231 @@
+table fact_ventas
+	lineageTag: d23962ec-6e74-4ad5-a0c2-9bfcc4acb911
+
+	measure 'Ventas Totales' =
+			
+			SUM(fact_ventas[total_venta])
+		lineageTag: 7407b147-5756-46f6-ad0d-badcbb04adec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unidades Vendidas' =
+			
+			SUM(fact_ventas[cantidad])
+		formatString: 0
+		lineageTag: efda7a27-8738-4312-86b6-6087580963a3
+
+	measure 'Ticket Promedio' =
+			
+			DIVIDE(
+			    [Ventas Totales],
+			    DISTINCTCOUNT(fact_ventas[id_venta]),
+			    0
+			)
+		lineageTag: 58260213-5cd7-45ac-a884-dea2d36cbbd0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Porcentaje Descuento' =
+			
+			DIVIDE(
+			    SUM(fact_ventas[descuento_venta]),
+			    [Ventas Totales],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 88fbabaf-2b32-4945-a85d-1a67bbbb85c6
+
+	measure 'Clientes Compradores' =
+			
+			DISTINCTCOUNT(fact_ventas[id_cliente])
+		formatString: 0
+		lineageTag: 6b834531-e958-4742-9d7d-af1d4945d65a
+
+	measure 'Ventas por Cliente' =
+			
+			DIVIDE(
+			    [Ventas Totales],
+			    [Clientes Compradores],
+			    0
+			)
+		lineageTag: 72768348-34c6-4c53-9cb5-e3329d157a09
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stock Crítico' =
+			
+			CALCULATE(
+			    COUNTROWS(inventario_actual),
+			    inventario_actual[stock_actual] <= inventario_actual[stock_minimo]
+			) + 0
+		formatString: 0
+		lineageTag: 2b32fc52-9567-44a8-ba5d-c65cec60622e
+
+	measure '% Participación Canal' =
+			
+			DIVIDE(
+			    [Ventas Totales],
+			    CALCULATE(
+			        [Ventas Totales],
+			        ALLSELECTED(dim_canal)
+			    ),
+			    0
+			)
+		lineageTag: d7740394-70c7-4280-8b11-3e0acaf87858
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id_detalle_venta
+		dataType: int64
+		formatString: 0
+		lineageTag: bc377f2c-9003-47a7-80bf-c8b38eea4179
+		summarizeBy: sum
+		sourceColumn: id_detalle_venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_venta
+		dataType: int64
+		formatString: 0
+		lineageTag: 93d9da5d-f177-45ca-8531-ea9acd00442f
+		summarizeBy: sum
+		sourceColumn: id_venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cliente
+		dataType: int64
+		formatString: 0
+		lineageTag: 65b04dc7-557f-4264-9e06-92b30411ed41
+		summarizeBy: sum
+		sourceColumn: id_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_supermercado
+		dataType: int64
+		formatString: 0
+		lineageTag: 862e6b41-601f-49e1-bfdf-b0d2dcbff2da
+		summarizeBy: none
+		sourceColumn: id_supermercado
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_canal_venta
+		dataType: int64
+		formatString: 0
+		lineageTag: 28187ffe-1256-45e5-a2ad-da7890a5e0f0
+		summarizeBy: none
+		sourceColumn: id_canal_venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_producto
+		dataType: int64
+		formatString: 0
+		lineageTag: de66221d-e715-4f5a-b646-30f31b670de4
+		summarizeBy: none
+		sourceColumn: id_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_empleado
+		dataType: int64
+		formatString: 0
+		lineageTag: 43678b80-d607-4729-a460-e323eff59807
+		summarizeBy: sum
+		sourceColumn: id_empleado
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 31686b90-c731-4c2a-a515-e81249f98358
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: 338c51c4-5fc8-481a-8dfb-68f7105d1435
+		summarizeBy: sum
+		sourceColumn: cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column precio_unitario
+		dataType: double
+		lineageTag: a625b66e-76c4-46db-8ccd-c8af2090eaff
+		summarizeBy: sum
+		sourceColumn: precio_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column descuento_unitario
+		dataType: double
+		lineageTag: a65f8273-a080-4f45-8863-221d357652b5
+		summarizeBy: sum
+		sourceColumn: descuento_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column subtotal_linea
+		dataType: double
+		lineageTag: a4510ffc-5c3c-4441-854e-a82743c3cd26
+		summarizeBy: sum
+		sourceColumn: subtotal_linea
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_venta
+		dataType: double
+		lineageTag: 5b57b0ad-79f4-4233-8a28-46ebcc9778d5
+		summarizeBy: sum
+		sourceColumn: total_venta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column descuento_venta
+		dataType: double
+		lineageTag: 855c7fc0-d898-46c4-ac5e-1e44fd2baba8
+		summarizeBy: sum
+		sourceColumn: descuento_venta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column impuesto_venta
+		dataType: double
+		lineageTag: 21bf0104-2a14-4770-9832-d5edc4e1148b
+		summarizeBy: sum
+		sourceColumn: impuesto_venta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_ventas = m
+		mode: import
+		source =
+				let
+				    Origen = DatabricksMultiCloud.Catalogs("dbc-32635fab-a753.cloud.databricks.com", "/sql/1.0/warehouses/df4335fa9a61003a", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    selectgo_fase2_Database = Origen{[Name="selectgo_fase2",Kind="Database"]}[Data],
+				    gold_Schema = selectgo_fase2_Database{[Name="gold",Kind="Schema"]}[Data],
+				    fact_ventas_Table = gold_Schema{[Name="fact_ventas",Kind="Table"]}[Data]
+				in
+				    fact_ventas_Table
+

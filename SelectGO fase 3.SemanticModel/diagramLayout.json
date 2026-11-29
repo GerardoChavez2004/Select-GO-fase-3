@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 961.17910158711027,
+            "y": 0
+          },
+          "nodeIndex": "dim_canal",
+          "nodeLineageTag": "3661b751-fe05-42e7-ba36-84e793019b9c",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 834.6728201687456,
+            "y": 415.09000041230297
+          },
+          "nodeIndex": "dim_fecha",
+          "nodeLineageTag": "c8ad3393-7a0d-44cb-a97d-d7c4e688836c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1290.6728201687456,
+            "y": 442.41988483364435
+          },
+          "nodeIndex": "dim_producto",
+          "nodeLineageTag": "5ff722ae-0097-4750-8b87-b1c1c6a40c78",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 448.11844688355666
+          },
+          "nodeIndex": "dim_tienda",
+          "nodeLineageTag": "e3658421-72ff-480b-9174-2b5af4d38987",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 290.16616299872237,
+            "y": 38.224503401856055
+          },
+          "nodeIndex": "fact_ventas",
+          "nodeLineageTag": "d23962ec-6e74-4ad5-a0c2-9bfcc4acb911",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 435.52402179458329,
+            "y": 684.18000082460594
+          },
+          "nodeIndex": "inventario_actual",
+          "nodeLineageTag": "481485db-17ce-4e8a-a890-460167865436",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

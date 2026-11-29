@@ -1,0 +1,38 @@
+relationship 47393d52-8a36-4a75-9340-597fbbfd89b7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: inventario_actual.generado_at
+	toColumn: LocalDateTable_96a49ef8-e918-4b4b-bc79-0401fdf99bb2.Date
+
+relationship b35c1fa2-509a-4c14-94d4-64466399d418
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_fecha.fecha
+	toColumn: LocalDateTable_81ce2847-3c0c-46a4-8a2a-a2bd8313ad43.Date
+
+relationship AutoDetected_67b71290-4507-46bc-89a4-6ccec9ad74e4
+	fromColumn: fact_ventas.id_producto
+	toColumn: dim_producto.id_producto
+
+relationship AutoDetected_04154099-08d4-4913-a31f-7f5967abc046
+	fromColumn: inventario_actual.id_producto
+	toColumn: dim_producto.id_producto
+
+relationship AutoDetected_81d43b69-1885-4c78-b03c-972931b82ac2
+	fromColumn: fact_ventas.id_supermercado
+	toColumn: dim_tienda.id_supermercado
+
+relationship AutoDetected_5fca35d8-1729-434b-8256-0fc02c441c44
+	fromColumn: inventario_actual.id_supermercado
+	toColumn: dim_tienda.id_supermercado
+
+relationship AutoDetected_0ae03a8c-7315-4b47-9276-effd6f6a7980
+	fromColumn: fact_ventas.id_canal_venta
+	toColumn: dim_canal.id_canal_venta
+
+relationship 28a520e3-a575-78ad-ad56-ca1265c5b96a
+	fromColumn: fact_ventas.fecha
+	toColumn: dim_fecha.fecha
+
+relationship 2c409e77-03b6-d9b4-b2df-4e91d20de027
+	fromColumn: inventario_actual.ultimo_movimiento
+	toColumn: dim_fecha.fecha
+

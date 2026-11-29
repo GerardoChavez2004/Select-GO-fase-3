@@ -1,0 +1,177 @@
+table inventario_actual
+	lineageTag: 481485db-17ce-4e8a-a890-460167865436
+
+	measure 'Stock Actual' =
+			
+			SUM(inventario_actual[stock_actual])
+		formatString: 0
+		lineageTag: 164a5cc8-ab2c-4825-8b44-8fe0b2d86d91
+
+	measure 'Stock Mínimo' =
+			
+			SUM(inventario_actual[stock_minimo])
+		formatString: 0
+		lineageTag: d975ea68-7316-4bd3-8aa0-5927a6df5009
+
+	measure 'Inconsistencias de Inventario' =
+			
+			CALCULATE(
+			    COUNTROWS(inventario_actual),
+			    inventario_actual[flag_inconsistencia_stock] = TRUE()
+			)
+		formatString: 0
+		lineageTag: 4ee9f634-c03b-4192-8c4b-763a58331222
+
+	measure 'Déficit de Stock' =
+			
+			SUMX(
+			    FILTER(
+			        inventario_actual,
+			        inventario_actual[stock_actual] < inventario_actual[stock_minimo]
+			    ),
+			    inventario_actual[stock_minimo] - inventario_actual[stock_actual]
+			) + 0
+		formatString: 0
+		lineageTag: 7e81bccf-dad5-4599-809c-d86e8dd9deea
+
+	measure 'Unidades por Surtir' =
+			
+			SUMX(
+			    FILTER(
+			        inventario_actual,
+			        inventario_actual[stock_actual] < inventario_actual[stock_minimo]
+			    ),
+			    inventario_actual[stock_minimo] - inventario_actual[stock_actual]
+			) + 0
+		formatString: 0
+		lineageTag: 8e092da9-3374-42d9-baa9-38cc0f410b83
+
+	column id_inventario
+		dataType: int64
+		formatString: 0
+		lineageTag: f1a8a385-aabd-4f6b-a548-6e2629c0c60e
+		summarizeBy: sum
+		sourceColumn: id_inventario
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_supermercado
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d69f5e3-db22-4a75-a6d8-2d8e36a7a4b0
+		summarizeBy: none
+		sourceColumn: id_supermercado
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_producto
+		dataType: int64
+		formatString: 0
+		lineageTag: 049a4c06-8784-4e88-82bc-428ddca71715
+		summarizeBy: none
+		sourceColumn: id_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_base
+		dataType: int64
+		formatString: 0
+		lineageTag: 24c6a534-cc95-4b3c-9d93-f495f19ce96f
+		summarizeBy: sum
+		sourceColumn: stock_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column neto_movimientos
+		dataType: int64
+		formatString: 0
+		lineageTag: a3de345b-09f6-4926-b69e-cbf1090ae79d
+		summarizeBy: sum
+		sourceColumn: neto_movimientos
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_calculado
+		dataType: int64
+		formatString: 0
+		lineageTag: 8dacf154-699e-4889-82ef-0bd6080a77d3
+		summarizeBy: sum
+		sourceColumn: stock_calculado
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_minimo
+		dataType: int64
+		formatString: 0
+		lineageTag: b979265b-2935-46cf-b6cf-f278e8a668dd
+		summarizeBy: sum
+		sourceColumn: stock_minimo
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_maximo
+		dataType: int64
+		formatString: 0
+		lineageTag: beff4f1e-5875-4fe4-8ec8-6a65bb30abe1
+		summarizeBy: sum
+		sourceColumn: stock_maximo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultimo_movimiento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 965bb200-772e-4a28-8000-d2b8e3b2a805
+		summarizeBy: none
+		sourceColumn: ultimo_movimiento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column stock_actual
+		dataType: int64
+		formatString: 0
+		lineageTag: 88d3a862-76c3-4525-a719-cb485155518d
+		summarizeBy: sum
+		sourceColumn: stock_actual
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_inconsistencia_stock
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b2763f6c-da02-4649-8ddb-a0258c275157
+		summarizeBy: none
+		sourceColumn: flag_inconsistencia_stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column generado_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4865cf65-a413-4ecf-9a30-b7b3053df90c
+		summarizeBy: none
+		sourceColumn: generado_at
+
+		variation Variación
+			isDefault
+			relationship: 47393d52-8a36-4a75-9340-597fbbfd89b7
+			defaultHierarchy: LocalDateTable_96a49ef8-e918-4b4b-bc79-0401fdf99bb2.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition inventario_actual = m
+		mode: import
+		source =
+				let
+				    Origen = DatabricksMultiCloud.Catalogs("dbc-32635fab-a753.cloud.databricks.com", "/sql/1.0/warehouses/df4335fa9a61003a", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    selectgo_fase2_Database = Origen{[Name="selectgo_fase2",Kind="Database"]}[Data],
+				    gold_Schema = selectgo_fase2_Database{[Name="gold",Kind="Schema"]}[Data],
+				    inventario_actual_Table = gold_Schema{[Name="inventario_actual",Kind="Table"]}[Data],
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(inventario_actual_Table, {{"generado_at", type datetime}, {"ultimo_movimiento", type date}})
+				in
+				    #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

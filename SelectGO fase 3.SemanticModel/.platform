@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SelectGO fase 3"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c4d6aa1c-3758-4221-9ac3-6b6edebc5ecd"
+  }
+}

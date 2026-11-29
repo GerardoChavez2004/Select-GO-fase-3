@@ -1,0 +1,63 @@
+table dim_tienda
+	lineageTag: e3658421-72ff-480b-9174-2b5af4d38987
+
+	column id_supermercado
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e12a597-01b1-41b8-b02e-ece69110b08d
+		summarizeBy: none
+		sourceColumn: id_supermercado
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_supermercado
+		dataType: string
+		lineageTag: 0ddf6399-d68d-47ae-adbd-75820b1c44e4
+		summarizeBy: none
+		sourceColumn: nombre_supermercado
+
+		annotation SummarizationSetBy = Automatic
+
+	column direccion
+		dataType: string
+		lineageTag: 0b1405f9-3e71-4ede-8717-c078bdd65112
+		summarizeBy: none
+		sourceColumn: direccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column ciudad
+		dataType: string
+		lineageTag: 440b2038-dc3f-4999-8d4d-c5f2aacb3c77
+		summarizeBy: none
+		sourceColumn: ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	column departamento
+		dataType: string
+		lineageTag: 69dcfd6a-6e70-4b09-a9d3-3cbbeba1dafd
+		summarizeBy: none
+		sourceColumn: departamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: aba76e17-3931-40a5-bbf3-c188a4dbec10
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_tienda = m
+		mode: import
+		source =
+				let
+				    Origen = DatabricksMultiCloud.Catalogs("dbc-32635fab-a753.cloud.databricks.com", "/sql/1.0/warehouses/df4335fa9a61003a", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    selectgo_fase2_Database = Origen{[Name="selectgo_fase2",Kind="Database"]}[Data],
+				    gold_Schema = selectgo_fase2_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_tienda_Table = gold_Schema{[Name="dim_tienda",Kind="Table"]}[Data]
+				in
+				    dim_tienda_Table
+

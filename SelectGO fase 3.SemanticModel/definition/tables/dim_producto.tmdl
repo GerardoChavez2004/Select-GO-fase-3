@@ -1,0 +1,81 @@
+table dim_producto
+	lineageTag: 5ff722ae-0097-4750-8b87-b1c1c6a40c78
+
+	column id_producto
+		dataType: int64
+		formatString: 0
+		lineageTag: edb6ac57-a2ad-4659-abf5-c7059c857523
+		summarizeBy: none
+		sourceColumn: id_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku
+		dataType: string
+		lineageTag: 4eea7052-6bb9-4ea2-9acd-66d4f171d88d
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_producto
+		dataType: string
+		lineageTag: 9c667f43-aa2a-49a1-8ff1-7f5f7cfcea26
+		summarizeBy: none
+		sourceColumn: nombre_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidad_medida
+		dataType: string
+		lineageTag: cbf9a300-279a-4cfc-b82f-abe928a0d97a
+		summarizeBy: none
+		sourceColumn: unidad_medida
+
+		annotation SummarizationSetBy = Automatic
+
+	column precio_unitario_referencia
+		dataType: double
+		lineageTag: 45adfe3f-3854-4517-a24c-2d41cde30279
+		summarizeBy: sum
+		sourceColumn: precio_unitario_referencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column estado_producto
+		dataType: string
+		lineageTag: e79c6fca-9839-4d44-b087-a994014e7167
+		summarizeBy: none
+		sourceColumn: estado_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_categoria
+		dataType: string
+		lineageTag: 36a38407-fe32-4ff2-b943-c56003934892
+		summarizeBy: none
+		sourceColumn: nombre_categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_marca
+		dataType: string
+		lineageTag: 9f537297-aae2-4210-9140-94bdef710642
+		summarizeBy: none
+		sourceColumn: nombre_marca
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_producto = m
+		mode: import
+		source =
+				let
+				    Origen = DatabricksMultiCloud.Catalogs("dbc-32635fab-a753.cloud.databricks.com", "/sql/1.0/warehouses/df4335fa9a61003a", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    selectgo_fase2_Database = Origen{[Name="selectgo_fase2",Kind="Database"]}[Data],
+				    gold_Schema = selectgo_fase2_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_producto_Table = gold_Schema{[Name="dim_producto",Kind="Table"]}[Data]
+				in
+				    dim_producto_Table
+

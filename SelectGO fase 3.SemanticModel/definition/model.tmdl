@@ -1,0 +1,27 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-SV
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_producto","dim_tienda","fact_ventas","inventario_actual","dim_fecha","dim_canal"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_producto
+ref table dim_tienda
+ref table fact_ventas
+ref table DateTableTemplate_dbaa192f-8f2d-4ebb-8bfd-795c7ba67108
+ref table inventario_actual
+ref table LocalDateTable_96a49ef8-e918-4b4b-bc79-0401fdf99bb2
+ref table dim_fecha
+ref table LocalDateTable_81ce2847-3c0c-46a4-8a2a-a2bd8313ad43
+ref table dim_canal
+
+ref cultureInfo es-ES
+
