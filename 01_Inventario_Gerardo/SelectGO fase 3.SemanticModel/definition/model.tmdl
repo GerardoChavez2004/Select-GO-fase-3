@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["dim_producto","dim_tienda","fact_ventas","inventario_actual","dim_fecha","dim_canal"]
+annotation PBI_QueryOrder = ["dim_producto","dim_tienda","fact_ventas","inventario_actual","dim_fecha","dim_canal","_Medidas"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -22,6 +22,7 @@ ref table LocalDateTable_96a49ef8-e918-4b4b-bc79-0401fdf99bb2
 ref table dim_fecha
 ref table LocalDateTable_81ce2847-3c0c-46a4-8a2a-a2bd8313ad43
 ref table dim_canal
+ref table _Medidas
 
 ref cultureInfo es-ES
 

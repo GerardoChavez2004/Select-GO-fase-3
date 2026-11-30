@@ -3,10 +3,13 @@ table dim_producto
 
 	column id_producto
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: edb6ac57-a2ad-4659-abf5-c7059c857523
 		summarizeBy: none
 		sourceColumn: id_producto
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -78,4 +81,6 @@ table dim_producto
 				    dim_producto_Table = gold_Schema{[Name="dim_producto",Kind="Table"]}[Data]
 				in
 				    dim_producto_Table
+
+	annotation PBI_ResultType = Table
 

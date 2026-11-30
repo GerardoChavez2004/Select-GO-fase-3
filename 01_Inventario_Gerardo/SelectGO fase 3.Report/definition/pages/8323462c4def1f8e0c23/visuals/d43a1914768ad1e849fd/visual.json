@@ -58,7 +58,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "inventario_actual"
+                      "Entity": "_Medidas"
                     }
                   },
                   "Property": "Stock Mínimo"
@@ -101,7 +101,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Stock Actual vs. Mínimo por Categoría.'"
+                  "Value": "'¿Qué líneas de producto concentran el mayor volumen de inventario y cuál es su margen de cobertura frente al stock mínimo exigido?'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
                 }
               }
             }

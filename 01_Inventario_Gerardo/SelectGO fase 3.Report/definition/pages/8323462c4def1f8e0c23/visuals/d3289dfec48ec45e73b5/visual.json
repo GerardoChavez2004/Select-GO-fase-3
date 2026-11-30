@@ -20,7 +20,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "inventario_actual"
+                      "Entity": "_Medidas"
                     }
                   },
                   "Property": "Unidades por Surtir"
@@ -130,7 +130,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "inventario_actual"
+                    "Entity": "_Medidas"
                   }
                 },
                 "Property": "Unidades por Surtir"
@@ -315,7 +315,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "inventario_actual"
+                "Entity": "_Medidas"
               }
             },
             "Property": "Unidades por Surtir"

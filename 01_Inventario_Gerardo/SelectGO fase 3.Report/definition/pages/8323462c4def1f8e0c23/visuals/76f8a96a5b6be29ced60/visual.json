@@ -20,7 +20,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "inventario_actual"
+                      "Entity": "_Medidas"
                     }
                   },
                   "Property": "Inconsistencias de Inventario"
@@ -39,7 +39,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "inventario_actual"
+                    "Entity": "_Medidas"
                   }
                 },
                 "Property": "Inconsistencias de Inventario"

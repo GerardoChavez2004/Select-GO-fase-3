@@ -1,75 +1,39 @@
 table inventario_actual
 	lineageTag: 481485db-17ce-4e8a-a890-460167865436
 
-	measure 'Stock Actual' =
-			
-			SUM(inventario_actual[stock_actual])
-		formatString: 0
-		lineageTag: 164a5cc8-ab2c-4825-8b44-8fe0b2d86d91
-
-	measure 'Stock Mínimo' =
-			
-			SUM(inventario_actual[stock_minimo])
-		formatString: 0
-		lineageTag: d975ea68-7316-4bd3-8aa0-5927a6df5009
-
-	measure 'Inconsistencias de Inventario' =
-			
-			CALCULATE(
-			    COUNTROWS(inventario_actual),
-			    inventario_actual[flag_inconsistencia_stock] = TRUE()
-			)
-		formatString: 0
-		lineageTag: 4ee9f634-c03b-4192-8c4b-763a58331222
-
-	measure 'Déficit de Stock' =
-			
-			SUMX(
-			    FILTER(
-			        inventario_actual,
-			        inventario_actual[stock_actual] < inventario_actual[stock_minimo]
-			    ),
-			    inventario_actual[stock_minimo] - inventario_actual[stock_actual]
-			) + 0
-		formatString: 0
-		lineageTag: 7e81bccf-dad5-4599-809c-d86e8dd9deea
-
-	measure 'Unidades por Surtir' =
-			
-			SUMX(
-			    FILTER(
-			        inventario_actual,
-			        inventario_actual[stock_actual] < inventario_actual[stock_minimo]
-			    ),
-			    inventario_actual[stock_minimo] - inventario_actual[stock_actual]
-			) + 0
-		formatString: 0
-		lineageTag: 8e092da9-3374-42d9-baa9-38cc0f410b83
-
 	column id_inventario
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: f1a8a385-aabd-4f6b-a548-6e2629c0c60e
 		summarizeBy: sum
 		sourceColumn: id_inventario
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column id_supermercado
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 5d69f5e3-db22-4a75-a6d8-2d8e36a7a4b0
 		summarizeBy: none
 		sourceColumn: id_supermercado
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column id_producto
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 049a4c06-8784-4e88-82bc-428ddca71715
 		summarizeBy: none
 		sourceColumn: id_producto
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

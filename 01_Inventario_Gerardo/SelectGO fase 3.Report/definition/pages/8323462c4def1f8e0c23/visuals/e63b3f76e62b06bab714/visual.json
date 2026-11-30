@@ -69,7 +69,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "inventario_actual"
+                      "Entity": "_Medidas"
                     }
                   },
                   "Property": "Stock Mínimo"
@@ -89,7 +89,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Evolución de Stock vs. Mínimo'"
+                  "Value": "'¿Cómo ha evolucionado el nivel de existencias físicas a lo largo de los meses frente al umbral mínimo de seguridad, y en qué momentos estuvimos más cerca de un desabastecimiento?'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
                 }
               }
             }

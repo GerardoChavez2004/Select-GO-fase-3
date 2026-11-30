@@ -63,3 +63,5 @@ table dim_fecha
 				in
 				    dim_fecha_Table
 
+	annotation PBI_ResultType = Table
+

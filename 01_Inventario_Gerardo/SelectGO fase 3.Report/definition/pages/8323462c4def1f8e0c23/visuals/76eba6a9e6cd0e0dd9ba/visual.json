@@ -20,7 +20,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_ventas"
+                      "Entity": "_Medidas"
                     }
                   },
                   "Property": "Stock Crítico"
@@ -39,7 +39,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "fact_ventas"
+                    "Entity": "_Medidas"
                   }
                 },
                 "Property": "Stock Crítico"

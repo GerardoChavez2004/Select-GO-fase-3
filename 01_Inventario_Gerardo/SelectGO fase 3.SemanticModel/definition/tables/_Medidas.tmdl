@@ -1,0 +1,212 @@
+table _Medidas
+	lineageTag: 4721cc08-b33b-4992-87e0-4bb2d5f3a1fb
+
+	measure 'Clientes analizados' =
+			
+			DISTINCTCOUNT('fact_ventas'[id_cliente])
+		formatString: 0
+		lineageTag: 89348680-c23d-4ead-82c7-071829d47e4c
+
+	measure 'Clientes activos (0-30 días)' =
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES('fact_ventas'[id_cliente]),
+			        [Días sin comprar] >= 0 &&
+			        [Días sin comprar] <= 30
+			    )
+			)
+		formatString: 0
+		lineageTag: e27dc3bd-9d0a-4216-95ff-698635df676f
+
+	measure 'Clientes Compradores' =
+			
+			DISTINCTCOUNT(fact_ventas[id_cliente])
+		formatString: 0
+		lineageTag: 6b834531-e958-4742-9d7d-af1d4945d65a
+
+	measure 'Días sin comprar' =
+			
+			VAR UltimaCompra = [Última compra por cliente]
+			VAR FechaCorte = [Fecha de corte de análisis]
+			RETURN
+			    IF(
+			        ISBLANK(UltimaCompra),
+			        BLANK(),
+			        DATEDIFF(UltimaCompra, FechaCorte, DAY)
+			    )
+		formatString: 0
+		lineageTag: 4974f21e-d987-47f4-8cb5-033146fc7e43
+
+	measure '% Participación Canal' =
+			
+			DIVIDE(
+			    [Ventas Totales],
+			    CALCULATE(
+			        [Ventas Totales],
+			        ALLSELECTED(dim_canal)
+			    ),
+			    0
+			)
+		lineageTag: d7740394-70c7-4280-8b11-3e0acaf87858
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Clientes con posible fuga (61+ días)' =
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES('fact_ventas'[id_cliente]),
+			        [Días sin comprar] >= 61
+			    )
+			)
+		formatString: 0
+		lineageTag: b0c1595b-d637-48a9-81dc-e063e6b9fb6b
+
+	measure 'Clientes en riesgo (31-60 días)' =
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES('fact_ventas'[id_cliente]),
+			        [Días sin comprar] >= 31 &&
+			        [Días sin comprar] <= 60
+			    )
+			)
+		formatString: 0
+		lineageTag: b3eb3190-98da-4884-acb4-a48612d3e5d7
+
+	measure 'Fecha de corte de análisis' =
+			
+			CALCULATE(
+			    MAX('fact_ventas'[fecha]),
+			    REMOVEFILTERS('fact_ventas'[id_cliente])
+			)
+		formatString: General Date
+		lineageTag: dc77195f-962b-4eeb-a4ed-55725e6a5251
+
+	measure 'Porcentaje Descuento' =
+			
+			DIVIDE(
+			    SUM(fact_ventas[descuento_venta]),
+			    [Ventas Totales],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 88fbabaf-2b32-4945-a85d-1a67bbbb85c6
+
+	measure 'Stock Crítico' =
+			
+			CALCULATE(
+			    COUNTROWS(inventario_actual),
+			    inventario_actual[stock_actual] <= inventario_actual[stock_minimo]
+			) + 0
+		formatString: 0
+		lineageTag: 2b32fc52-9567-44a8-ba5d-c65cec60622e
+
+	measure 'Ticket Promedio' =
+			
+			DIVIDE(
+			    [Ventas Totales],
+			    DISTINCTCOUNT(fact_ventas[id_venta]),
+			    0
+			)
+		lineageTag: 58260213-5cd7-45ac-a884-dea2d36cbbd0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Última compra por cliente' =
+			
+			MAX('fact_ventas'[fecha])
+		formatString: General Date
+		lineageTag: f373324f-54ac-4f52-8df1-6df06c6f1775
+
+	measure 'Unidades Vendidas' =
+			
+			SUM(fact_ventas[cantidad])
+		formatString: 0
+		lineageTag: efda7a27-8738-4312-86b6-6087580963a3
+
+	measure 'Ventas por Cliente' =
+			
+			DIVIDE(
+			    [Ventas Totales],
+			    [Clientes Compradores],
+			    0
+			)
+		lineageTag: 72768348-34c6-4c53-9cb5-e3329d157a09
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ventas Totales' =
+			
+			SUM(fact_ventas[total_venta])
+		lineageTag: 7407b147-5756-46f6-ad0d-badcbb04adec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stock Actual' =
+			
+			SUM(inventario_actual[stock_actual])
+		formatString: 0
+		lineageTag: 164a5cc8-ab2c-4825-8b44-8fe0b2d86d91
+
+	measure 'Unidades por Surtir' =
+			
+			SUMX(
+			    FILTER(
+			        inventario_actual,
+			        inventario_actual[stock_actual] < inventario_actual[stock_minimo]
+			    ),
+			    inventario_actual[stock_minimo] - inventario_actual[stock_actual]
+			) + 0
+		formatString: 0
+		lineageTag: 8e092da9-3374-42d9-baa9-38cc0f410b83
+
+	measure 'Inconsistencias de Inventario' =
+			
+			CALCULATE(
+			    COUNTROWS(inventario_actual),
+			    inventario_actual[flag_inconsistencia_stock] = TRUE()
+			)
+		formatString: 0
+		lineageTag: 4ee9f634-c03b-4192-8c4b-763a58331222
+
+	measure 'Stock Mínimo' =
+			
+			SUM(inventario_actual[stock_minimo])
+		formatString: 0
+		lineageTag: d975ea68-7316-4bd3-8aa0-5927a6df5009
+
+	measure 'Déficit de Stock' =
+			
+			SUMX(
+			    FILTER(
+			        inventario_actual,
+			        inventario_actual[stock_actual] < inventario_actual[stock_minimo]
+			    ),
+			    inventario_actual[stock_minimo] - inventario_actual[stock_actual]
+			) + 0
+		formatString: 0
+		lineageTag: 7e81bccf-dad5-4599-809c-d86e8dd9deea
+
+	column 'Columna 1'
+		dataType: string
+		isHidden
+		lineageTag: c5e2dcfd-fe51-430c-b5ef-9de092d3e13e
+		summarizeBy: none
+		sourceColumn: Columna 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				  Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Columna 1" = _t])
+				in
+				  Origen
+
+	annotation PBI_ResultType = Table
+
