@@ -3,10 +3,13 @@ table dim_canal
 
 	column id_canal_venta
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 7d43681c-849c-45c8-b079-dd96aed5e9f3
 		summarizeBy: none
 		sourceColumn: id_canal_venta
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

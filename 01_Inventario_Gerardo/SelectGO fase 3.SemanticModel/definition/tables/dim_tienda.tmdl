@@ -3,10 +3,13 @@ table dim_tienda
 
 	column id_supermercado
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 6e12a597-01b1-41b8-b02e-ece69110b08d
 		summarizeBy: none
 		sourceColumn: id_supermercado
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -60,4 +63,6 @@ table dim_tienda
 				    dim_tienda_Table = gold_Schema{[Name="dim_tienda",Kind="Table"]}[Data]
 				in
 				    dim_tienda_Table
+
+	annotation PBI_ResultType = Table
 
