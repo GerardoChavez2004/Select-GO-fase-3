@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "176ffd1f06c9691d1a7d",
+  "position": {
+    "x": 783.61655773420478,
+    "y": 44.618736383442268,
+    "z": 4000,
+    "height": 90.631808278867112,
+    "width": 296.99346405228761,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Déficit de Stock"
+                }
+              },
+              "queryRef": "_Medidas.Déficit de Stock",
+              "nativeQueryRef": "UNIDADES EN DÉFICIT DE STOCK",
+              "displayName": "UNIDADES EN DÉFICIT DE STOCK",
+              "format": "0.00"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

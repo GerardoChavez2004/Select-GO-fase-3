@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "76190ea08db02fc0aef0",
+  "position": {
+    "x": 1422.2222222222222,
+    "y": 44.618736383442268,
+    "z": 2000,
+    "height": 90.631808278867112,
+    "width": 299.78213507625276,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Porcentaje Descuento"
+                }
+              },
+              "queryRef": "_Medidas.Porcentaje Descuento",
+              "nativeQueryRef": "TASA PROMEDIO DE DESCUENTO",
+              "displayName": "TASA PROMEDIO DE DESCUENTO"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

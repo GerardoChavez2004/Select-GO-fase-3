@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "798d34ccb102c01aa416",
+  "position": {
+    "x": 1091.7647058823529,
+    "y": 44.618736383442268,
+    "z": 1000,
+    "height": 90.631808278867112,
+    "width": 315.119825708061,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_ventas"
+                        }
+                      },
+                      "Property": "descuento_venta"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_ventas.descuento_venta)",
+              "nativeQueryRef": "MARGEN CEDIDO EN DESCUENTOS",
+              "displayName": "MARGEN CEDIDO EN DESCUENTOS",
+              "format": "\\$#,0.00;(\\$#,0.00);\\$#,0.00"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
