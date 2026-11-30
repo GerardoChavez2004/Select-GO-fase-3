@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SelectGO"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "28a6477c-7dc9-4e30-a667-aba975bfc05e"
+  }
+}
